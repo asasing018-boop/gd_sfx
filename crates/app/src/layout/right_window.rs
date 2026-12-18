@@ -208,9 +208,9 @@ fn render_audio_settings(ui: &mut Ui, app_state: &mut AppState) {
     let mut audio_system = app_state.audio_system.write();
     let audio_settings = &mut audio_system.settings;
 
-    ui.add(Slider::new(&mut audio_settings.speed, -12..=12).text(t!("sound.speed")));
-    ui.add(Slider::new(&mut audio_settings.pitch, -12..=12).text(t!("sound.pitch")));
-    ui.add(Slider::new(&mut audio_settings.volume, 0.0..=2.0).text(t!("sound.volume")));
+    ui.add(Slider::new(&mut audio_settings.speed, -18..=24).text(t!("sound.speed")));
+    ui.add(Slider::new(&mut audio_settings.pitch, -18..=24).text(t!("sound.pitch")));
+    ui.add(Slider::new(&mut audio_settings.volume, 0.0..=500.0).text(t!("sound.volume")));
     ui.checkbox(&mut audio_settings.looping, t!("sound.loop"));
     ui.add(Slider::new(&mut audio_settings.start, 0..=1000).text(t!("sound.start")).clamping(SliderClamping::Never)); // TODO limit slider to sound length in ms
     ui.add(Slider::new(&mut audio_settings.end, 0..=1000).text(t!("sound.end")).clamping(SliderClamping::Never)); // TODO limit slider to sound length in ms
